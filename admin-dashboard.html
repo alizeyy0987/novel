@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background-image:url("https://i.pinimg.com/736x/35/6e/5e/356e5e39e2b09991bdf4617f01377466.jpg");
+  color:#fff;
+}
+.navbar{
+  background:#151520;
+  padding:15px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 0 10px rgba(0,0,0,0.6);
+}
+.navbar a{color:#fff;text-decoration:none;margin-left:20px}
+.container{padding:30px}
+.card{
+  background:transparent;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 0 20px rgba(0,0,0,0.7);
+}
+h2{color:#00e5ff}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div><b>⚡ Admin Dashboard</b></div>
+  <div>
+    <a href="admin-data.html">📋 Data</a>
+    <a href="#" id="logout">Logout</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h2>Sales Analytics (Line Graph)</h2>
+    <canvas id="lineChart"></canvas>
+  </div>
+</div>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+async function initDashboard(){
+    // Get current user
+    const { data: { user } } = await supabase.auth.getUser();
+    const ADMIN_EMAIL = "admin09@gmail.com";
+
+    // Admin check
+    if(!user || user.email !== ADMIN_EMAIL){
+        alert("Access denied");
+        window.location.href = "index.html";
+        return;
+    }
+
+    // Logout button
+    document.getElementById('logout').onclick = async ()=>{
+        await supabase.auth.signOut();
+        window.location.href = "login.html";
+    }
+
+    // Line chart
+    const labels = ["Jan","Feb","Mar","Apr","May","Jun","Jul"];
+    const dataPoints = [12,19,10,25,22,30,28];
+
+    new Chart(document.getElementById('lineChart'),{
+        type:'line',
+        data:{
+            labels:labels,
+            datasets:[{
+                label:'Orders Growth',
+                data:dataPoints,
+                backgroundColor:'rgba(0,229,255,0.2)',
+                borderColor:'#00e5ff',
+                borderWidth:3,
+                tension:0.4,
+                fill:true
+            }]
+        },
+        options:{
+            responsive:true,
+            plugins:{legend:{labels:{color:'#fff'}}},
+            scales:{x:{ticks:{color:'#fff'}},y:{beginAtZero:true,ticks:{color:'#fff'}}}
+        }
+    });
+}
+
+// Initialize dashboard
+initDashboard();
+</script>
+</body>
+</html>

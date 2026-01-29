@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Signup</title>
+
+<!-- CSS -->
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: 
+      linear-gradient(rgba(0, 0, 0, 0.402), rgba(0, 0, 0, 0.461)),
+      url(//images.pexels.com/photos/694740/pexels-photo-694740.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1;); /* 👈 background image URL */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: transparent;
+    padding: 30px;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.8);
+  }
+
+  h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    background: white;
+    color: black;
+  }
+
+  input::placeholder {
+    color: #aaa;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #000;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #333;
+  }
+
+  button:hover {
+    background: #111;
+    border-color: #555;
+  }
+
+  p {
+    text-align: center;
+    color: #aaa;
+    margin-top: 15px;
+    font-size: 14px;
+  }
+
+  p a {
+    color: white;
+    text-decoration: none;
+  }
+
+  p a:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<script type="module" src="auth.js"></script>
+<script type="module" src="supabase.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 style="font-family: serif; color: white; text-align: center; margin-bottom: 20px;">Signup</h1>
+    <input type="text" id="fullName" placeholder="Full Name">
+    <input type="email" id="signupEmail" placeholder="Email">
+    <input type="password" id="signupPassword" placeholder="Password">
+    <button id="signupBtn">Signup</button>
+    <p>Already have account? <a href="login.html">Login</a></p>
+</div>
+
+<script type="module">
+import { signup } from './auth.js';
+
+const signupBtn = document.getElementById('signupBtn');
+
+signupBtn.addEventListener('click', async () => {
+    const fullName = document.getElementById('fullName').value;
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
+
+    const { data, error } = await signup(email, password, fullName);
+
+    if (error) {
+        alert(error.message);
+    } else {
+        alert('Signup successful! Login now.');
+        window.location.href = 'login.html';
+    }
+});
+</script>
+
+</body>
+</html>

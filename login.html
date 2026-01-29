@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image:
+         linear-gradient(rgba(0, 0, 0, 0.402), rgba(0, 0, 0, 0.461)), url(//images.pexels.com/photos/694740/pexels-photo-694740.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1;
+);
+        }
+
+    .card {
+      background: transparent;
+      width: 100%;
+      max-width: 380px;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      text-align: center;
+      color: #d8d1dff6;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    .input-group label {
+      font-size: 14px;
+      color: white;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-group input:focus {
+      border-color: #8e2de2;
+      box-shadow: 0 0 0 2px rgba(142,45,226,0.2);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #140028, #0c0115);
+      color: white;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 14px;
+      color: white;
+    }
+
+    .footer-text a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <!-- Supabase files -->
+  <script type="module" src="supabase.js"></script>
+  <script type="module" src="auth.js"></script>
+</head>
+<body>
+
+  <div class="card">
+    <h1 style="color: white; font-family: serif ; text-align: center;">Welcome Back</h1>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="example@email.com">
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="••••••••">
+    </div>
+
+    <button id="loginBtn" class="btn">Login</button>
+
+    <p class="footer-text">
+      Don’t have an account?
+      <a href="signup.html">Signup</a>
+    </p>
+  </div>
+
+  <!-- Login Logic -->
+  <script type="module">
+    import { login } from './auth.js';
+
+    const loginBtn = document.getElementById('loginBtn');
+
+    loginBtn.addEventListener('click', async () => {
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      const { data, error } = await login(email, password);
+
+      if (error) {
+        alert(error.message);
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+
+</body>
+</html>
